@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio de [Votre Nom]</title>
+    <!-- Intégration de Tailwind CSS pour un design moderne -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Intégration de Lucide Icons pour les icônes -->
+    <script src="https://unpkg.com/lucide-react@0.292.0/dist/umd/lucide.min.js"></script>
+    <style>
+        /* Style pour une transition douce entre les pages */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Masquer la flèche de Lucide par défaut */
+        .lucide-chevron-down {
+            transition: transform 0.2s ease-in-out;
+        }
+        /* Rotation de la flèche au survol du groupe (pour le desktop) */
+        .group:hover .lucide-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        /* Style pour la barre de navigation (plus nécessaire) */
+        /* .nav-link.active {
+            color: #4f46e5; 
+            border-bottom: 2px solid #4f46e5;
+        } 
+        */
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+    <div class="container mx-auto p-4 md:p-8">
+        <!-- En-tête avec navigation -->
+        <header class="bg-white/80 backdrop-blur-md rounded-xl shadow-lg sticky top-4 z-50 p-4 mb-8">
+            <nav class="flex justify-between items-center">
+                <div class="text-xl font-bold text-indigo-600">
+                    <a href="#accueil">[Votre Nom]</a>
+                </div>
+                <!-- Navigation pour grand écran -->
+                <ul class="hidden md:flex items-center space-x-6 text-slate-600">
+                    <li><a href="#accueil" class="nav-link">Accueil</a></li>
+                    <li><a href="#entreprise" class="nav-link">Entreprise</a></li>
+                    <li><a href="#cv" class="nav-link">CV</a></li>
+                    <!-- Sous-menu Compétences -->
+                    <li class="relative group">
+                        <a href="#competences" class="nav-link flex items-center">
+                            Compétences
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down ml-1"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </a>
+                        <div class="absolute hidden group-hover:block bg-white shadow-lg rounded-md mt-2 w-48 z-50">
+                            <a href="#comp-1" class="block px-4 py-2 text-sm text-slate-600 hover:bg-indigo-50 rounded-t-md">Gérer le patrimoine</a>
+                            <a href="#comp-2" class="block px-4 py-2 text-sm text-slate-600 hover:bg-indigo-50">Répondre aux incidents</a>
+                            <a href="#comp-3" class="block px-4 py-2 text-sm text-slate-600 hover:bg-indigo-50 rounded-b-md">Développer la présence</a>
+                        </div>
+                    </li>
+                    <!-- Sous-menu Situations Pro -->
+                    <li class="relative group">
+                        <a href="#situations" class="nav-link flex items-center">
+                            Situations Pro
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down ml-1"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </a>
+                        <div class="absolute hidden group-hover:block bg-white shadow-lg rounded-md mt-2 w-48 z-50">
+                            <a href="#sit-1" class="block px-4 py-2 text-sm text-slate-600 hover:bg-indigo-50 rounded-t-md">Situation 1: Serveur DHCP</a>
+                            <a href="#sit-2" class="block px-4 py-2 text-sm text-slate-600 hover:bg-indigo-50 rounded-b-md">Situation 2: [Autre]</a>
+                        </div>
+                    </li>
+                    <li><a href="#veille" class="nav-link">Veille</a></li>
+                </ul>
+                <!-- Bouton de menu mobile -->
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md hover:bg-slate-100">
+                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+            </nav>
+            <!-- Menu mobile (caché par défaut) -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4">
+                <ul class="flex flex-col space-y-2">
+                    <li><a href="#accueil" class="block p-2 rounded-md hover:bg-indigo-50" onclick="closeMobileMenu()">Accueil</a></li>
+                    <li><a href="#entreprise" class="block p-2 rounded-md hover:bg-indigo-50" onclick="closeMobileMenu()">Entreprise</a></li>
+                    <li><a href="#cv" class="block p-2 rounded-md hover:bg-indigo-50" onclick="closeMobileMenu()">CV</a></li>
+                    <li><a href="#competences" class="block p-2 rounded-md hover:bg-indigo-50" onclick="closeMobileMenu()">Compétences</a></li>
+                    <li><a href="#comp-1" class="block p-2 rounded-md hover:bg-indigo-50 pl-6" onclick="closeMobileMenu()">- Gérer le patrimoine</a></li>
+                    <li><a href="#comp-2" class="block p-2 rounded-md hover:bg-indigo-50 pl-6" onclick="closeMobileMenu()">- Répondre aux incidents</a></li>
+                    <li><a href="#comp-3" class="block p-2 rounded-md hover:bg-indigo-50 pl-6" onclick="closeMobileMenu()">- Développer la présence</a></li>
+                    <li><a href="#situations" class="block p-2 rounded-md hover:bg-indigo-50" onclick="closeMobileMenu()">Situations Pro</a></li>
+                    <li><a href="#sit-1" class="block p-2 rounded-md hover:bg-indigo-50 pl-6" onclick="closeMobileMenu()">- Situation 1: Serveur DHCP</a></li>
+                    <li><a href="#sit-2" class="block p-2 rounded-md hover:bg-indigo-50 pl-6" onclick="closeMobileMenu()">- Situation 2: [Autre]</a></li>
+                    <li><a href="#veille" class="block p-2 rounded-md hover:bg-indigo-50" onclick="closeMobileMenu()">Veille</a></li>
+                </ul>
+            </div>
+        </header>
+
+        <main>
+            <!-- Page 1: Accueil -->
+            <section id="accueil" class="pt-16 min-h-screen">
+                <div class="bg-white rounded-xl shadow-lg p-8 md:p-12 text-center">
+                    <img src="https://placehold.co/150x150/e0e7ff/4f46e5?text=Photo" alt="Photo de [Votre Nom]" class="w-36 h-36 rounded-full mx-auto mb-6 ring-4 ring-indigo-200">
+                    <h1 class="text-4xl md:text-5xl font-bold text-slate-900">[Votre Nom et Prénom]</h1>
+                    <p class="text-indigo-500 text-lg mt-2">[Votre Titre / Spécialité - ex: Étudiant en BTS SIO]</p>
+                    <p class="max-w-2xl mx-auto mt-4 text-slate-600">
+                        [Une courte phrase d'accroche pour vous présenter. Parlez de votre passion pour l'informatique, votre spécialité ou votre objectif professionnel.]
+                    </p>
+                    <div class="flex justify-center items-center space-x-8 mt-8">
+                        <img src="https://placehold.co/120x60/ffffff/000000?text=Logo+UFIP" alt="Logo UFIP" class="h-12">
+                        <img src="https://placehold.co/120x60/ffffff/000000?text=Logo+Entreprise" alt="Logo de votre entreprise" class="h-12">
+                    </div>
+                    <!-- Contenu de remplissage pour le défilement -->
+                    <p class="text-left text-slate-500 mt-12 max-w-3xl mx-auto">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent quis justo euMouseOver nec tellus facilisis, eu convallis ligula tincidunt. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Nulla facilisi. Sed at massa nec tortor tempor finibus.
+                        <br><br>
+                        Vivamus in tellus vel dui finibus varius. Donec interdum, sapien nec rhoncus luctus, nibh enim interdum nisi, sit amet accumsan felis odio id quam. Integer eu velit eu eros ultrices consequat.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Page 2: Entreprise -->
+            <section id="entreprise" class="pt-16 min-h-screen">
+                <div class="bg-white rounded-xl shadow-lg p-8 md:p-12">
+                    <h2 class="text-3xl font-bold mb-6 text-center">Mon Entreprise d'Accueil</h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-2xl font-semibold text-indigo-600 mb-3">Présentation de l'entreprise</h3>
+                            <p class="text-slate-600">
+                                [Décrivez ici votre entreprise : son nom, son secteur d'activité, ce qu'elle fait, sa taille, etc. Essayez d'être concis et clair.]
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-semibold text-indigo-600 mb-3">Ma Mission</h3>
+                            <p class="text-slate-600">
+                                [Décrivez votre rôle dans l'entreprise. Quel est votre poste ? Dans quel service ? Quelles sont vos tâches et responsabilités principales au quotidien ?]
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Contenu de remplissage pour le défilement -->
+                    <p class="text-slate-500 mt-8">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam erat volutpat. Curabitur convallis, ligula eget dictum placerat, magna sapien rhoncus neque, id pulvinar quam dolor vel enim. Phasellus in varius mi, eu commodo enim. Aenean nec consectetur urna. Ut fringilla, risus at aliquet viverra, tortor purus vulputate arcu, nec cursus nisl velit vel dolor.
+                        <br><br>
+                        Sed ultrices, felis et aliquet elementum, magna odio sodales ex, sit amet posuere massa turpis non arcu. Suspendisse potenti. Nunc in eros sed tortor tempor congue. Integer scelerisque, turpis sit amet feugiat euismod, quam liberoGTranslate facilisis nisl, ut dictum erat neque vitae turpis. Donec nec tempor est.
+                        <br><br>
+                        Vivamus in tellus vel dui finibus varius. Donec interdum, sapien nec rhoncus luctus, nibh enim interdum nisi, sit amet accumsan felis odio id quam. Integer eu velit eu eros ultrices consequat.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Page 3: CV -->
+            <section id="cv" class="pt-16 min-h-screen">
+                <div class="bg-white rounded-xl shadow-lg p-8 md:p-12 text-center">
+                    <h2 class="text-3xl font-bold mb-6">Mon Curriculum Vitae</h2>
+                    <div class="border rounded-lg p-4 bg-slate-100 mb-6">
+                        <!-- Remplacez le 'src' par une capture de votre CV en image -->
+                        <img src="https://placehold.co/800x1131/ffffff/000000?text=Aperçu+de+votre+CV" alt="Aperçu du CV" class="rounded-md shadow-md mx-auto">
+                    </div>
+                    <!-- Mettez le lien vers votre CV en PDF dans le 'href' -->
+                    <a href="[LIEN_VERS_VOTRE_CV.pdf]" download class="inline-flex items-center bg-indigo-600 text-white font-semibold py-2 px-6 rounded-lg hover:bg-indigo-700 transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download mr-2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                        Télécharger en PDF
+                    </a>
+                </div>
+            </section>
+
+            <!-- Page 4: Compétences -->
+            <section id="competences" class="pt-16 min-h-screen">
+                <div class="bg-white rounded-xl shadow-lg p-8 md:p-12">
+                    <h2 class="text-3xl font-bold mb-6 text-center">Tableau de Compétences</h2>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Exemple de carte de compétence 1 -->
+                        <div id="comp-1" class="border rounded-lg p-6 bg-slate-50 hover:shadow-lg transition-shadow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-2">Gérer le patrimoine informatique</h3>
+                            <p class="text-slate-600 mb-4 text-sm">Description de la compétence. Ce qu'elle implique, les technologies associées, etc.</p>
+                            <a href="#sit-1" class="font-semibold text-indigo-600 hover:underline">Voir la situation associée →</a>
+                        </div>
+                        <!-- Exemple de carte de compétence 2 -->
+                        <div id="comp-2" class="border rounded-lg p-6 bg-slate-50 hover:shadow-lg transition-shadow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-2">Répondre aux incidents et aux demandes</h3>
+                            <p class="text-slate-600 mb-4 text-sm">Description de la compétence. Ce qu'elle implique, les technologies associées, etc.</p>
+                            <a href="#situations" class="font-semibold text-indigo-600 hover:underline">Voir les situations associées →</a>
+                        </div>
+                        <!-- Exemple de carte de compétence 3 -->
+                        <div id="comp-3" class="border rounded-lg p-6 bg-slate-50 hover:shadow-lg transition-shadow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-2">Développer la présence en ligne</h3>
+                             <p class="text-slate-600 mb-4 text-sm">Description de la compétence. Ce qu'elle implique, les technologies associées, etc.</p>
+                            <a href="#situations" class="font-semibold text-indigo-600 hover:underline">Voir les situations associées →</a>
+                        </div>
+                         <!-- Cartes supplémentaires pour le défilement -->
+                        <div class="border rounded-lg p-6 bg-slate-50 hover:shadow-lg transition-shadow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-2">[Autre Compétence 4]</h3>
+                             <p class="text-slate-600 mb-4 text-sm">Description de la compétence. Ce qu'elle implique, les technologies associées, etc.</p>
+                            <a href="#situations" class="font-semibold text-indigo-600 hover:underline">Voir les situations associées →</a>
+                        </div>
+                        <div class="border rounded-lg p-6 bg-slate-50 hover:shadow-lg transition-shadow">
+                            <h3 class="text-xl font-bold text-indigo-700 mb-2">[Autre Compétence 5]</h3>
+                             <p class="text-slate-600 mb-4 text-sm">Description de la compétence. Ce qu'elle implique, les technologies associées, etc.</p>
+                            <a href="#situations" class="font-semibold text-indigo-600 hover:underline">Voir les situations associées →</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Page 5: Situations Professionnelles -->
+            <section id="situations" class="pt-16 min-h-screen">
+                 <div class="bg-white rounded-xl shadow-lg p-8 md:p-12">
+                    <h2 class="text-3xl font-bold mb-6 text-center">Situations Professionnelles</h2>
+                    <!-- Exemple de situation 1 -->
+                    <div id="sit-1" class="mb-8 p-6 border rounded-lg">
+                        <h3 class="text-2xl font-semibold mb-2">Titre de la situation pro (ex: Mise en place d'un serveur DHCP)</h3>
+                        <div class="mb-4">
+                            <span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-indigo-600 bg-indigo-200">
+                                Compétence: Gérer le patrimoine
+                            </span>
+                        </div>
+                        <p class="font-semibold mb-2">Contexte :</p>
+                        <p class="text-slate-600 mb-4">
+                            [Expliquez le contexte en 2-4 lignes. Quel était le problème ou le besoin de l'entreprise ? Quel était votre objectif ?]
+                        </p>
+                        <p class="font-semibold mb-2">Déroulé :</p>
+                        <p class="text-slate-600 mb-4">
+                           [Détaillez ici les étapes de votre travail. Soyez technique. C'est ici que vous devez ajouter des captures d'écran pour illustrer.]
+                        </p>
+                        <img src="https://placehold.co/600x300/f0f0f0/a0a0a0?text=Capture+d'écran+de+l'étape+1" alt="Capture d'écran" class="rounded-md shadow-sm mb-4">
+                        <p class="font-semibold mb-2">Conclusion :</p>
+                        <p class="text-slate-600">
+                            [L'objectif a-t-il été atteint ? Qu'avez-vous appris ?]
+                        </p>
+                    </div>
+                    <!-- Fin de l'exemple 1 -->
+
+                    <!-- Exemple de situation 2 -->
+                    <div id="sit-2" class="mb-8 p-6 border rounded-lg">
+                        <h3 class="text-2xl font-semibold mb-2">Titre de la situation pro 2 (ex: Création de maquettes)</h3>
+                        <div class="mb-4">
+                            <span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-indigo-600 bg-indigo-200">
+                                Compétence: Développer la présence
+                            </span>
+                        </div>
+                        <p class="font-semibold mb-2">Contexte :</p>
+                        <p class="text-slate-600 mb-4">
+                            [Expliquez le contexte en 2-4 lignes. Quel était le problème ou le besoin de l'entreprise ? Quel était votre objectif ?]
+                        </p>
+                        <p class="font-semibold mb-2">Déroulé :</p>
+                        <p class="text-slate-600 mb-4">
+                           [Détaillez ici les étapes de votre travail. Soyez technique. C'est ici que vous devez ajouter des captures d'écran pour illustrer.]
+                        </p>
+                        <img src="https://placehold.co/600x300/f0f0f0/a0a0a0?text=Capture+d'écran+de+l'étape+1" alt="Capture d'écran" class="rounded-md shadow-sm mb-4">
+                        <p class="font-semibold mb-2">Conclusion :</p>
+                        <p class="text-slate-600">
+                            [L'objectif a-t-il été atteint ? Qu'avez-vous appris ?]
+                        </p>
+                    </div>
+                    <!-- Fin de l'exemple 2 -->
+                 </div>
+            </section>
+
+            <!-- Page 6: Veille Technologique -->
+            <section id="veille" class="pt-16 min-h-screen">
+                <div class="bg-white rounded-xl shadow-lg p-8 md:p-12">
+                    <h2 class="text-3xl font-bold mb-6 text-center">Veille Technologique</h2>
+                    <p class="text-center text-slate-600 max-w-2xl mx-auto mb-8">
+                        [Définition brève de la veille technologique (3-4 lignes). Expliquez pourquoi c'est important pour vous et votre métier.]
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                           <h3 class="text-xl font-semibold mb-4 text-indigo-600">Thèmes de veille</h3>
+                           <ul class="list-disc list-inside space-y-2 text-slate-700">
+                               <li>[Thème 1: ex. Cybersécurité]</li>
+                               <li>[Thème 2: ex. Intelligence Artificielle]</li>
+                               <li>[Thème 3: ex. Développement Front-end]</li>
+                           </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-4 text-indigo-600">Exemples de veille</h3>
+                            <!-- Exemple d'article de veille -->
+                            <div class="border-l-4 border-indigo-500 pl-4 mb-4">
+                                <h4 class="font-bold">Titre de l'article ou de l'outil</h4>
+                                <p class="text-sm text-slate-600">
+                                    [Contexte et présentation de la solution. En quoi est-ce bénéfique ? L'avez-vous adoptée ?]
+                                </p>
+                            </div>
+                            <!-- Fin exemple -->
+                             <!-- Exemple d'article de veille 2 -->
+                            <div class="border-l-4 border-indigo-500 pl-4 mb-4">
+                                <h4 class="font-bold">Titre de l'article ou de l'outil 2</h4>
+                                <p class="text-sm text-slate-600">
+                                    [Contexte et présentation de la solution. En quoi est-ce bénéfique ? L'avez-vous adoptée ?]
+                                </p>
+                            </div>
+                            <!-- Fin exemple 2 -->
+                        </div>
+                    </div>
+                     <!-- Contenu de remplissage pour le défilement -->
+                    <p class="text-slate-500 mt-8">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam erat volutpat. Curabitur convallis, ligula eget dictum placerat, magna sapien rhoncus neque, id pulvinar quam dolor vel enim. Phasellus in varius mi, eu commodo enim. Aenean nec consectetur urna. Ut fringilla, risus at aliquet viverra, tortor purus vulputate arcu, nec cursus nisl velit vel dolor.
+                        <br><br>
+                        Sed ultrices, felis et aliquet elementum, magna odio sodales ex, sit amet posuere massa turpis non arcu. Suspendisse potenti. Nunc in eros sed tortor tempor congue. Integer scelerisque, turpis sit amet feugiat euismod, quam liberoGTranslate facilisis nisl, ut dictum erat neque vitae turpis. Donec nec tempor est.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // --- Système de navigation entre les pages ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        // Gérer l'ouverture/fermeture du menu mobile
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fonction pour fermer le menu mobile (utilisée lors d'un clic sur un lien)
+        function closeMobileMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+    </script>
+</body>
+</html>
